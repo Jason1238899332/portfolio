@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liheng Yu | Portfolio</title>
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --card: #fffaf5;
+      --soft: #f3e3d3;
+      --soft-2: #f9f1e7;
+      --text: #2f2924;
+      --muted: #6f6257;
+      --line: #e7d8c8;
+      --accent: #c9783a;
+      --accent-soft: #f7e5d6;
+      --max: 1120px;
+      --radius: 24px;
+      --shadow: 0 8px 24px rgba(74, 52, 35, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px);
+      background: rgba(246, 239, 230, 0.82); border-bottom: 1px solid rgba(231, 216, 200, 0.8);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 72px;
+    }
+    .brand {
+      font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+    .nav-links a { padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { background: var(--card); color: var(--text); }
+    .hero { padding: 42px 0 20px; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 32px; box-shadow: var(--shadow);
+      padding: 34px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;
+    }
+    .eyebrow {
+      font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 0; letter-spacing: -0.03em; }
+    .lead { margin-top: 18px; max-width: 760px; font-size: 18px; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .tag {
+      padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); border: 1px solid #efcfb7; color: #8a4f1f; font-size: 14px;
+    }
+    .hero-visual {
+      display: grid; gap: 16px; align-content: end;
+    }
+    .hero-illustration {
+      min-height: 270px; border-radius: 28px; padding: 22px; background: linear-gradient(180deg, #f7e9dc 0%, #f2dfcd 100%);
+      position: relative; overflow: hidden; border: 1px solid #ead8c7;
+    }
+    .hero-illustration::before,
+    .hero-illustration::after {
+      content: ""; position: absolute; border-radius: 999px; background: rgba(255,255,255,0.45);
+    }
+    .hero-illustration::before { width: 180px; height: 180px; right: -30px; top: -40px; }
+    .hero-illustration::after { width: 140px; height: 140px; left: -30px; bottom: -20px; }
+    .mini-window {
+      position: relative; z-index: 1; background: rgba(255,250,245,0.92); border: 1px solid #ead8c7; border-radius: 20px; padding: 14px; box-shadow: var(--shadow);
+    }
+    .window-dots { display: flex; gap: 6px; margin-bottom: 12px; }
+    .window-dots span { width: 10px; height: 10px; border-radius: 50%; background: #dfc2a7; }
+    .chart-bars { display: flex; align-items: end; gap: 8px; height: 80px; }
+    .chart-bars span { flex: 1; background: #d79a62; border-radius: 10px 10px 4px 4px; }
+    .chart-bars span:nth-child(1) { height: 35%; }
+    .chart-bars span:nth-child(2) { height: 78%; }
+    .chart-bars span:nth-child(3) { height: 54%; }
+    .chart-bars span:nth-child(4) { height: 92%; }
+    .chart-bars span:nth-child(5) { height: 66%; }
+    .contact-card { background: var(--soft); border-radius: 28px; padding: 24px; align-self: end; }
+    .contact-card p { margin: 10px 0; color: var(--text); }
+    .section { padding: 14px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px;
+    }
+    .section-title { margin: 6px 0 0; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); }
+    .edu-item + .edu-item, .exp-item + .exp-item { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .edu-item h3, .exp-item h3, .project h3 { margin: 0; font-size: 22px; }
+    .meta { margin-top: 4px; color: var(--muted); font-size: 15px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+    .skill-box { background: var(--soft-2); border-radius: 20px; padding: 20px; }
+    .skill-box h3 { margin: 0 0 12px; font-size: 17px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; color: #584c42; box-shadow: 0 2px 8px rgba(74, 52, 35, 0.04); }
+    ul.clean { margin: 16px 0 0; padding-left: 18px; }
+    ul.clean li + li { margin-top: 8px; }
+    .projects-wrap { margin-top: 22px; display: grid; gap: 18px; }
+    .project { background: #fdf7f0; border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+    .project-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+    .project-stack { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .project-cover {
+      margin-bottom: 18px; border-radius: 18px; overflow: hidden; border: 1px solid #ecdccc; background: linear-gradient(180deg, #f6e8d8 0%, #f3dfca 100%);
+      min-height: 160px; position: relative;
+    }
+    .project-cover.snake::before {
+      content: ""; position: absolute; left: 24px; top: 26px; width: 160px; height: 90px;
+      background-image: radial-gradient(circle at 10px 10px, #d2aa84 22%, transparent 24%), radial-gradient(circle at 40px 10px, #d2aa84 22%, transparent 24%), radial-gradient(circle at 70px 10px, #d2aa84 22%, transparent 24%), radial-gradient(circle at 100px 10px, #d2aa84 22%, transparent 24%), radial-gradient(circle at 130px 10px, #d2aa84 22%, transparent 24%), radial-gradient(circle at 130px 40px, #c9783a 28%, transparent 30%), radial-gradient(circle at 100px 40px, #c9783a 28%, transparent 30%), radial-gradient(circle at 70px 40px, #c9783a 28%, transparent 30%), radial-gradient(circle at 70px 70px, #c9783a 28%, transparent 30%), radial-gradient(circle at 100px 70px, #c9783a 28%, transparent 30%);
+      opacity: 0.95;
+    }
+    .project-cover.snake::after {
+      content: "AI Snake Demo"; position: absolute; right: 18px; bottom: 16px; font-size: 14px; color: #7c5b41; background: rgba(255,250,245,0.88); padding: 7px 12px; border-radius: 999px;
+    }
+    .project-cover.traffic::before {
+      content: ""; position: absolute; inset: 0; background:
+        linear-gradient(90deg, transparent 0 12%, rgba(255,255,255,0.45) 12% 14%, transparent 14% 100%),
+        linear-gradient(180deg, transparent 0 74%, #d3b08d 74% 100%);
+    }
+    .project-cover.traffic::after {
+      content: ""; position: absolute; left: 24px; top: 28px; width: 84px; height: 84px; background: #fff7ef; border: 8px solid #d97b3f; transform: rotate(45deg); border-radius: 20px; box-shadow: 140px 28px 0 -10px rgba(255,250,245,0.75);
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .project-grid strong { display: block; margin-bottom: 8px; font-size: 14px; }
+    .resume-box, .contact-box { min-height: 100%; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 11px 18px; border: 1px solid var(--line); background: #fff; font-size: 14px;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .footer { padding: 28px 0 56px; color: var(--muted); font-size: 14px; text-align: center; }
+    @media (max-width: 920px) {
+      .hero-card, .grid-2, .project-grid, .skill-grid { grid-template-columns: 1fr; }
+      .project-top, .nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .hero-card, .card { padding: 22px; }
+      .lead { font-size: 16px; }
+      .nav { min-height: 64px; padding: 10px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container nav">
+      <div class="brand">Liheng Yu</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Data Science · Machine Learning · Computer Vision</div>
+          <h1>Data Science student building practical machine learning and computer vision solutions.</h1>
+          <p class="lead">
+            I am seeking internships and early-career opportunities in data science, machine learning,
+            computer vision, and analytics-focused solution roles.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">YOLO</span>
+            <span class="tag">pandas</span>
+            <span class="tag">scikit-learn</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-illustration">
+            <div class="mini-window">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <div class="chart-bars"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mini-window" style="margin-top:14px; max-width:220px; margin-left:auto;">
+              <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Focus Areas</div>
+              <div class="chip-wrap">
+                <span class="chip">CV</span>
+                <span class="chip">RL</span>
+                <span class="chip">Analytics</span>
+              </div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="eyebrow">Contact</div>
+            <p><strong>Location:</strong> Hong Kong</p>
+            <p><strong>Phone:</strong> +852 66631725</p>
+            <p><strong>Email:</strong> <a href="mailto:ylh8899332@outlook.com">ylh8899332@outlook.com</a></p>
+            <p><strong>Languages:</strong> Mandarin, Cantonese, English</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container grid-2">
+      <div class="card">
+        <div class="eyebrow">About Me</div>
+        <h2 class="section-title">A practical builder with both technical and business awareness.</h2>
+        <p class="muted">
+          I am currently pursuing an MSc in Data Science at Lingnan University after completing a BEng in Intelligent Science and Technology at Foshan University.
+          My background combines machine learning and computer vision project experience with client-facing solution work from my internship at China Telecom.
+        </p>
+        <p class="muted">
+          I enjoy turning ambiguous needs into structured solutions, working across technical and business perspectives, and delivering outputs that are clear, usable, and value-oriented.
+        </p>
+      </div>
+
+      <div class="card" id="education">
+        <div class="eyebrow">Education</div>
+        <div class="edu-item">
+          <h3>Lingnan University</h3>
+          <div class="meta">MSc in Data Science · Sep 2025 – Present · Hong Kong</div>
+          <p class="muted">Key courses: Big Data Analytics, Deep Learning Applications, Business Machine Learning, Data Analysis, Data Mining.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Foshan University</h3>
+          <div class="meta">BEng in Intelligent Science and Technology · Sep 2021 – Jun 2025 · Foshan</div>
+          <p class="muted">Key courses: Computer Networks, Operating Systems, Machine Learning, Natural Language Processing, Advanced Machine Learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container card">
+      <div class="eyebrow">Skills</div>
+      <h2 class="section-title">Clear, readable, role-aligned capabilities</h2>
+      <div class="skill-grid">
+        <div class="skill-box">
+          <h3>Programming & Data</h3>
+          <div class="chip-wrap">
+            <span class="chip">Python</span>
+            <span class="chip">SQL</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">NoSQL Fundamentals</span>
+            <span class="chip">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Analytics</h3>
+          <div class="chip-wrap">
+            <span class="chip">pandas</span>
+            <span class="chip">scikit-learn</span>
+            <span class="chip">Data Cleaning</span>
+            <span class="chip">Feature Engineering</span>
+            <span class="chip">Model Evaluation</span>
+            <span class="chip">SMOTE</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Computer Vision & Deep Learning</h3>
+          <div class="chip-wrap">
+            <span class="chip">PyTorch</span>
+            <span class="chip">TensorFlow / Keras</span>
+            <span class="chip">OpenCV</span>
+            <span class="chip">YOLOX</span>
+            <span class="chip">YOLOv8</span>
+            <span class="chip">CNN Classification</span>
+            <span class="chip">Object Detection</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Deployment & Demo</h3>
+          <div class="chip-wrap">
+            <span class="chip">Android NDK / JNI</span>
+            <span class="chip">PyQt</span>
+            <span class="chip">Multithreading</span>
+            <span class="chip">FPS Control</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container card">
+      <div class="eyebrow">Experience</div>
+      <div class="exp-item">
+        <h3>Solution Manager Intern · China Telecom Co., Ltd.</h3>
+        <div class="meta">Aug 2024 – Sep 2024</div>
+        <ul class="clean muted">
+          <li>Conducted requirement discovery for government and enterprise clients and translated pain points into solution scope, deliverables, and implementation milestones.</li>
+          <li>Supported solution planning and optimization under constraints of performance, stability, cost, and timeline.</li>
+          <li>Coordinated with sales and technical teams to refine proposals and improve readiness for contract and delivery handoff.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container card">
+      <div class="eyebrow">Projects</div>
+      <h2 class="section-title">Selected work</h2>
+      <div class="projects-wrap">
+        <article class="project">
+          <div class="project-cover"><img src="snake-game.png" alt="Snake game illustration" /></div>
+          <div class="project-top">
+            <div>
+              <h3>Q-Learning Snack Game</h3>
+              <div class="project-stack">Individual Project · Python · PyTorch · Pygame · DQN</div>
+            </div>
+            <div class="meta"></div>
+          </div>
+          <div class="project-grid">
+            <div>
+              <strong>Problem</strong>
+              Built an AI snake game that learns to survive longer and collect more food through reinforcement learning while also supporting human play for direct comparison.
+            </div>
+            <div>
+              <strong>Approach</strong>
+              Designed an 11-feature state space, a 3-action control scheme, and trained a DQN with experience replay, target network updates, and ε-greedy exploration in PyTorch.
+            </div>
+            <div>
+              <strong>Outcome</strong>
+              Delivered a playable AI/HUMAN switchable game with stable decision-making, smooth gameplay, and an interpretable demo for evaluating reinforcement learning behavior.
+            </div>
+          </div>
+          <div class="button-row">
+            <a class="btn primary" href="https://github.com/Jason1238899332/Qlearning-snake-game" target="_blank" rel="noreferrer">View GitHub</a>
+            <a class="btn" href="https://youtu.be/wNc81dE8hjA" target="_blank" rel="noreferrer">Watch Demo</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-cover"><img src="traffic-sign.png" alt="Traffic sign illustration" /></div>
+          <div class="project-top">
+            <div>
+              <h3>Traffic Sign Recognition System Based on CNNs</h3>
+              <div class="project-stack">Group Project · YOLOv8-nano · OpenCV · PyQt5 · Multi-threading</div>
+            </div>
+            <div class="meta"></div>
+          </div>
+          <div class="project-grid">
+            <div>
+              <strong>Problem</strong>
+              Addressed the need for a lightweight, real-time traffic sign recognition system that remains practical under lighting changes, occlusion, and CPU-only deployment constraints.
+            </div>
+            <div>
+              <strong>Approach</strong>
+              Built a unified pipeline combining OpenCV preprocessing, YOLOv8-nano detection, and a PyQt5 interface supporting image, video, and live camera input with multi-threaded inference.
+            </div>
+            <div>
+              <strong>Outcome</strong>
+              Produced a user-friendly recognition system with real-time CPU inference, multi-modal input support, and stronger usability for demonstration and practical testing.
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container grid-2">
+      <div class="card resume-box">
+        <div class="eyebrow">Resume Snapshot</div>
+        <h2 class="section-title">Best-fit roles</h2>
+        <p class="muted">Data Science Intern, Machine Learning Intern, Computer Vision Intern, Analytics Intern, AI Solution-related roles.</p>
+        <p class="muted">A downloadable resume file can be added by placing <strong>resume.pdf</strong> in the same folder as <strong>index.html</strong>.</p>
+        <div class="button-row">
+          <a class="btn primary" href="resume.pdf" download>Download Resume</a>
+          <a class="btn" href="mailto:ylh8899332@outlook.com">Email Me</a>
+          <a class="btn" href="#projects">View Projects</a>
+        </div>
+      </div>
+
+      <div class="card contact-box">
+        <div class="eyebrow">Get in Touch</div>
+        <h2 class="section-title">Let’s connect</h2>
+        <p class="muted">Open to internships, entry-level roles, and project discussions related to data science, machine learning, and computer vision.</p>
+        <p><strong>Email:</strong> <a href="mailto:ylh8899332@outlook.com">ylh8899332@outlook.com</a></p>
+        <p><strong>Phone:</strong> +852 66631725</p>
+        <p><strong>Location:</strong> Hong Kong</p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/" target="_blank" rel="noreferrer">www.linkedin.com/in/</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div class="container">© 2026 Liheng Yu · Personal Portfolio</div>
+  </div>
+</body>
+</html>
